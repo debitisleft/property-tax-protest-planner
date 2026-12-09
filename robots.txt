@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://debitisleft.github.io/property-tax-protest-planner/sitemap.xml

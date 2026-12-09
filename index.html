@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Property Tax Protest Planner</title>
+<meta name="description" content="A free planning tool for Texas property tax protests: deadline, target value, comparable-sales worksheet, evidence checklist, and a protest statement.">
+<link rel="canonical" href="https://debitisleft.github.io/property-tax-protest-planner/">
+<meta name="theme-color" content="#8a4b23">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Texas Property Tax Protest Planner">
+<meta property="og:description" content="Deadline, target value, comparable-sales worksheet, evidence checklist, and a protest statement — free and private.">
+<meta property="og:url" content="https://debitisleft.github.io/property-tax-protest-planner/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Texas Property Tax Protest Planner","url":"https://debitisleft.github.io/property-tax-protest-planner/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"A free planning tool for Texas property tax protests.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Debit Is Left"}}
+</script>
+<style>
+  :root { --accent:#8a4b23; --ink:#211a14; --muted:#6b5d52; --line:#e3d9cf; --wash:#faf6f1; --good:#2f6b3a; --warn:#8a5a12; --bad:#a33a2a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--wash); line-height:1.55; }
+  .wrap { max-width:900px; margin:0 auto; padding:28px 20px 64px; }
+  .brand { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  h1 { font-size:clamp(28px,5vw,44px); line-height:1.08; letter-spacing:-.02em; margin:8px 0 10px; }
+  .lede { font-size:17px; color:var(--muted); max-width:64ch; margin:0 0 22px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; margin:16px 0; }
+  h2 { font-size:20px; margin:0 0 4px; }
+  .note { color:var(--muted); font-size:14px; margin:0 0 12px; }
+  label { display:block; font-size:13px; font-weight:650; margin:12px 0 5px; }
+  input[type=text], input[type=number], input[type=date], select, textarea {
+    width:100%; border:1px solid var(--line); border-radius:9px; padding:10px 11px; font:inherit; background:#fff; color:var(--ink);
+  }
+  input:focus, select:focus, textarea:focus { outline:2px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color:var(--accent); }
+  .grid { display:grid; gap:12px; }
+  @media (min-width:640px) { .grid.two { grid-template-columns:1fr 1fr; } .grid.three { grid-template-columns:1fr 1fr 1fr; } }
+  .hint { color:var(--muted); font-size:12px; margin-top:4px; }
+  .comps { display:grid; gap:10px; }
+  .comp { display:grid; gap:8px; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:10px; padding:12px; }
+  @media (min-width:640px) { .comp { grid-template-columns:2fr 1fr 1fr; } }
+  .comp legend { font-size:12px; font-weight:700; color:var(--accent); padding:0 5px; }
+  .checks { display:grid; gap:8px; }
+  @media (min-width:640px) { .checks { grid-template-columns:1fr 1fr; } }
+  .check { display:flex; gap:9px; align-items:flex-start; border:1px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer; font-size:14px; }
+  .check input { margin-top:3px; accent-color:var(--accent); }
+  .check:has(input:checked) { border-color:var(--accent); background:#f7efe8; }
+  .check small { display:block; color:var(--muted); font-weight:400; }
+  button { font:inherit; border:0; border-radius:10px; padding:12px 18px; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px; }
+  .fine { color:var(--muted); font-size:12px; margin-top:14px; }
+  .hidden { display:none !important; }
+  .report-head { display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; }
+  .big { font-size:44px; font-weight:800; line-height:1; letter-spacing:-.03em; }
+  .big small { font-size:16px; color:var(--muted); font-weight:600; }
+  .badge { display:inline-block; padding:5px 11px; border-radius:999px; font-weight:700; font-size:13px; }
+  .badge.ready { background:#e6f4ea; color:var(--good); }
+  .badge.nearly { background:#fbf1dd; color:var(--warn); }
+  .badge.thin { background:#f7dede; color:var(--bad); }
+  .metrics { display:grid; gap:12px; grid-template-columns:1fr; margin-top:16px; }
+  @media (min-width:640px) { .metrics { grid-template-columns:1fr 1fr 1fr; } }
+  .metric { background:var(--wash); border-radius:10px; padding:14px; }
+  .metric b { display:block; font-size:22px; }
+  .metric span { color:var(--muted); font-size:13px; }
+  .bar { height:9px; background:#eadfd5; border-radius:999px; overflow:hidden; margin-top:8px; }
+  .bar i { display:block; height:100%; background:var(--accent); }
+  ol.plan { padding-left:22px; }
+  ol.plan li { margin:10px 0; }
+  .cat { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:700; }
+  .statement { background:var(--wash); border:1px solid var(--line); border-radius:10px; padding:14px; white-space:pre-wrap; font-size:15px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin:16px 0; }
+  .cta a { color:var(--accent); font-weight:700; }
+  footer { margin-top:28px; color:var(--muted); font-size:12px; }
+  @media print {
+    body { background:#fff; }
+    .wrap { max-width:none; padding:0; }
+    .no-print { display:none !important; }
+    .card { border:0; padding:0; margin:0 0 18px; }
+    a { color:inherit; text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand" id="brand">Debit Is Left</div>
+    <h1 id="title">Texas Property Tax Protest Planner</h1>
+    <p class="lede" id="tagline"></p>
+  </header>
+
+  <main>
+    <form id="planner" novalidate>
+      <div class="card">
+        <h2>Property and notice</h2>
+        <p class="note">Use the date the appraisal district mailed the notice, not the day you opened it.</p>
+        <div class="grid two">
+          <div>
+            <label for="propertyLabel">Property label (optional)</label>
+            <input type="text" id="propertyLabel" name="propertyLabel" placeholder="e.g. 123 Main St" maxlength="100">
+          </div>
+          <div>
+            <label for="county">County</label>
+            <input type="text" id="county" name="county" placeholder="e.g. Harris" required maxlength="60">
+          </div>
+          <div>
+            <label for="propertyType">Property type</label>
+            <select id="propertyType" name="propertyType">
+              <option value="homestead">Homestead / primary residence</option>
+              <option value="rental">Rental / investment</option>
+              <option value="commercial">Commercial</option>
+              <option value="land">Land</option>
+            </select>
+          </div>
+          <div>
+            <label for="noticeDate">Notice mailed date</label>
+            <input type="date" id="noticeDate" name="noticeDate" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Values</h2>
+        <p class="note">Use the numbers on the notice. The target is a planning figure, not a guaranteed outcome.</p>
+        <div class="grid three">
+          <div>
+            <label for="assessedValue">Assessed / appraised value</label>
+            <input type="number" id="assessedValue" name="assessedValue" min="1" step="1" placeholder="450000" required>
+          </div>
+          <div>
+            <label for="proposedValue">Your proposed value (optional)</label>
+            <input type="number" id="proposedValue" name="proposedValue" min="0" step="1" placeholder="410000">
+          </div>
+          <div>
+            <label for="marketValue">District market value (optional)</label>
+            <input type="number" id="marketValue" name="marketValue" min="0" step="1" placeholder="460000">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Comparable sales</h2>
+        <p class="note">Three recent sales of similar property are the core of most residential protests.</p>
+        <div class="comps" id="comps"></div>
+      </div>
+
+      <div class="card">
+        <h2>Evidence you already have</h2>
+        <p class="note">Check what you can actually put in front of the appraisal district.</p>
+        <div class="checks" id="evidence"></div>
+      </div>
+
+      <div class="actions no-print">
+        <button type="submit">Build my protest plan</button>
+        <span class="fine">Nothing leaves your browser.</span>
+      </div>
+    </form>
+
+    <section id="report" class="hidden" aria-live="polite">
+      <div class="card">
+        <div class="report-head">
+          <div>
+            <div class="brand">Your plan</div>
+            <div class="big" id="deadlineBig">—</div>
+            <div class="note" id="deadlineNote"></div>
+          </div>
+          <div><span class="badge" id="evidenceBadge">—</span></div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b id="assessed">—</b><span>Assessed value</span></div>
+          <div class="metric"><b id="target">—</b><span>Planning target</span></div>
+          <div class="metric"><b id="gap">—</b><span>Value gap</span></div>
+        </div>
+        <div class="bar"><i id="evidenceBar" style="width:0%"></i></div>
+        <p class="note" id="evidenceText"></p>
+      </div>
+
+      <div class="card">
+        <h2>What to do next</h2>
+        <ol class="plan" id="plan"></ol>
+      </div>
+
+      <div class="card">
+        <h2>Draft protest statement</h2>
+        <p class="note">Edit this to match your notice and filing method.</p>
+        <div class="statement" id="statement"></div>
+      </div>
+
+      <div class="cta no-print" id="cta">
+        <div>
+          <strong id="contactLabel">Want a second look?</strong>
+          <div class="note" id="contactNote">A second set of eyes can help before the hearing.</div>
+        </div>
+        <a id="contactLink" href="#" target="_blank" rel="noopener">Contact →</a>
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" id="print">Print / save PDF</button>
+        <button type="button" class="secondary" id="copy">Copy summary</button>
+        <button type="button" class="secondary" id="restart">Start over</button>
+      </div>
+      <p class="fine" id="disclaimer"></p>
+      <footer id="footer"></footer>
+    </section>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script>
+(function () {
+  var CFG = window.PROTEST_CONFIG || {};
+  var P = window.ProtestPlanner;
+  var compsEl = document.getElementById('comps');
+  var evidenceEl = document.getElementById('evidence');
+  var form = document.getElementById('planner');
+  var report = document.getElementById('report');
+  var lastSummary = '';
+
+  document.getElementById('brand').textContent = CFG.brand || 'Your Brand';
+  document.getElementById('title').textContent = CFG.productName || 'Texas Property Tax Protest Planner';
+  document.getElementById('tagline').textContent = CFG.tagline || '';
+  document.getElementById('disclaimer').textContent = CFG.disclaimer || '';
+  document.getElementById('footer').textContent = '© ' + new Date().getFullYear() + ' ' + (CFG.brand || '');
+  if (CFG.contactUrl) {
+    document.getElementById('contactLink').href = CFG.contactUrl;
+    document.getElementById('contactLabel').textContent = CFG.contactLabel || 'Want a second look?';
+  } else {
+    document.getElementById('cta').classList.add('hidden');
+  }
+
+  // Default notice date to today.
+  document.getElementById('noticeDate').value = new Date().toISOString().slice(0, 10);
+
+  // Comparable sale rows
+  for (var i = 1; i <= 3; i++) {
+    var fs = document.createElement('fieldset');
+    fs.className = 'comp';
+    var legend = document.createElement('legend');
+    legend.textContent = 'Comparable ' + i;
+    fs.appendChild(legend);
+    ['price', 'sqft', 'address'].forEach(function (field) {
+      var div = document.createElement('div');
+      var lab = document.createElement('label');
+      lab.textContent = field === 'price' ? 'Sale price' : field === 'sqft' ? 'Square feet (optional)' : 'Address (optional)';
+      lab.setAttribute('for', 'comp' + i + '_' + field);
+      var input = document.createElement('input');
+      input.id = 'comp' + i + '_' + field;
+      input.name = 'comp' + i + '_' + field;
+      input.type = field === 'address' ? 'text' : 'number';
+      if (field === 'price') { input.min = '0'; input.step = '1'; }
+      if (field === 'sqft') { input.min = '0'; input.step = '1'; }
+      input.placeholder = field === 'price' ? '425000' : field === 'sqft' ? '2100' : '123 Oak St';
+      div.appendChild(lab);
+      div.appendChild(input);
+      fs.appendChild(div);
+    });
+    compsEl.appendChild(fs);
+  }
+
+  // Evidence checkboxes
+  P.EVIDENCE.forEach(function (item) {
+    var label = document.createElement('label');
+    label.className = 'check';
+    var input = document.createElement('input');
+    input.type = 'checkbox';
+    input.name = 'evidence';
+    input.value = item.id;
+    var span = document.createElement('span');
+    span.textContent = item.label;
+    var small = document.createElement('small');
+    small.textContent = item.help;
+    span.appendChild(small);
+    label.appendChild(input);
+    label.appendChild(span);
+    evidenceEl.appendChild(label);
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = new FormData(form);
+    var comps = [];
+    for (var j = 1; j <= 3; j++) {
+      var price = data.get('comp' + j + '_price');
+      if (price) comps.push({ price: Number(price), sqft: Number(data.get('comp' + j + '_sqft') || 0) });
+    }
+    var evidence = data.getAll('evidence');
+    var input = {
+      propertyLabel: data.get('propertyLabel') || '',
+      county: data.get('county') || '',
+      propertyType: data.get('propertyType') || 'homestead',
+      noticeDate: data.get('noticeDate'),
+      assessedValue: Number(data.get('assessedValue')),
+      proposedValue: data.get('proposedValue') ? Number(data.get('proposedValue')) : null,
+      marketValue: data.get('marketValue') ? Number(data.get('marketValue')) : null,
+      comps: comps,
+      evidence: evidence
+    };
+    var result;
+    try {
+      result = P.assess(input);
+    } catch (err) {
+      alert(err.message);
+      return;
+    }
+    lastSummary = P.summaryText(result);
+    render(result);
+    report.classList.remove('hidden');
+    form.classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function fmtDate(iso) {
+    var d = new Date(iso + 'T00:00:00Z');
+    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  function render(r) {
+    document.getElementById('deadlineBig').textContent = fmtDate(r.deadline);
+    document.getElementById('deadlineNote').textContent = r.daysLeft >= 0
+      ? r.daysLeft + ' day' + (r.daysLeft === 1 ? '' : 's') + ' left under the standard deadline. Verify with your appraisal district.'
+      : 'The standard deadline may have passed. Contact the appraisal district immediately.';
+
+    document.getElementById('assessed').textContent = P.money(r.assessedValue);
+    document.getElementById('target').textContent = P.money(r.targetValue);
+    document.getElementById('gap').textContent = r.gap.amount > 0 ? P.money(r.gap.amount) + ' (' + r.gap.percent + '%)' : 'No gap in inputs';
+
+    var badge = document.getElementById('evidenceBadge');
+    badge.textContent = r.evidence.tier;
+    badge.className = 'badge ' + (r.evidence.tier === 'Ready' ? 'ready' : r.evidence.tier === 'Nearly ready' ? 'nearly' : 'thin');
+    document.getElementById('evidenceBar').style.width = r.evidence.score + '%';
+    document.getElementById('evidenceText').textContent = 'Evidence readiness: ' + r.evidence.score + '/100. ' + (r.evidence.missing.length ? 'Missing: ' + r.evidence.missing.map(function (m) { return m.label; }).join(', ') + '.' : 'All checklist items are present.');
+
+    var plan = document.getElementById('plan');
+    plan.innerHTML = '';
+    r.priorities.forEach(function (p) {
+      var li = document.createElement('li');
+      var cat = document.createElement('div');
+      cat.className = 'cat';
+      cat.textContent = p.category;
+      li.appendChild(cat);
+      li.appendChild(document.createTextNode(p.action));
+      plan.appendChild(li);
+    });
+
+    document.getElementById('statement').textContent = r.statement;
+  }
+
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var btn = this;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastSummary).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy summary'; }, 1600);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = lastSummary;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy summary'; }, 1600);
+    }
+  });
+
+  document.getElementById('restart').addEventListener('click', function () {
+    form.reset();
+    document.getElementById('noticeDate').value = new Date().toISOString().slice(0, 10);
+    form.classList.remove('hidden');
+    report.classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
